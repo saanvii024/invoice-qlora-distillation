@@ -117,7 +117,7 @@ def main():
     file_map = {"train": "train.jsonl", "validation": "val.jsonl", "test": "test.jsonl"}
 
     for split, target in targets.items():
-        # stream only the text column from parquet; skips ~2.3gb of receipt images
+         
         hf_split = load_dataset("naver-clova-ix/cord-v2", split=split, streaming=True, columns=["ground_truth"])
         distill_split(split, hf_split, target, out_dir / file_map[split])
 if __name__ == "__main__":
